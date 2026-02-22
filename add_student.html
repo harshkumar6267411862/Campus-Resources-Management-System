@@ -1,0 +1,75 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Add Student</h2>
+
+<a href="{{ url_for('student.student_dashboard') }}"
+   class="btn btn-secondary mb-3">
+   ← Back
+</a>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Student Name</label>
+        <input type="text" name="name"
+               class="form-control" required>
+    </div>
+    <div class="mb-3">
+    <label>Program</label>
+        <select name="program_id" class="form-select" required>
+            <option value="" disabled selected>Select Program</option>
+            {% for program in programs %}
+            <option value="{{ program.id }}">
+                {{ program.program_code }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Course</label>
+        <select name="course_id" id="courseDropdown"
+                class="form-select" required>
+            <option value="" disabled selected>
+                Select Course
+            </option>
+        </select>
+    </div>
+
+    <button class="btn btn-success">
+        Generate & Add Student
+    </button>
+
+</form>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const programDropdown = document.querySelector("select[name='program_id']");
+    const courseDropdown = document.getElementById("courseDropdown");
+
+    programDropdown.addEventListener("change", function() {
+
+        const programId = this.value;
+
+        fetch(`/student/get-courses/${programId}`)
+            .then(response => response.json())
+            .then(data => {
+
+                courseDropdown.innerHTML =
+                    '<option value="" disabled selected>Select Course</option>';
+
+                data.forEach(course => {
+                    const option = document.createElement("option");
+                    option.value = course.id;
+                    option.textContent = course.name;
+                    courseDropdown.appendChild(option);
+                });
+
+            });
+    });
+
+});
+</script>
+
+{% endblock %}

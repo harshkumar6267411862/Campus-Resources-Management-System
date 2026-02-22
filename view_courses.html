@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>All Courses</h2>
+
+<a href="{{ url_for('admin.admin_dashboard') }}"
+   class="btn btn-secondary mb-3">
+   ← Back to Dashboard
+</a>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Credits</th>
+            <th>Faculty</th>
+            <th>Classroom</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.id }}</td>
+            <td>{{ course.name }}</td>
+            <td>{{ course.credits }}</td>
+            <td>{{ course.faculty.name }}</td>
+            <td>{{ course.classroom.room_number }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UMS - University Management System</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body>
+
+<div class="main-wrapper">
+
+{% if current_user.is_authenticated %}
+<nav class="navbar navbar-expand-lg premium-navbar">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold text-white"
+           href="{{ url_for('admin.admin_dashboard') }}">
+            UMS
+        </a>
+
+        <div class="navbar-nav ms-auto">
+
+            <!-- Dashboard -->
+            <a class="nav-link {% if request.endpoint == 'admin.admin_dashboard' %}active{% endif %}"
+               href="{{ url_for('admin.admin_dashboard') }}">
+               Dashboard
+            </a>
+
+            <!-- Blocks -->
+            <a class="nav-link {% if 'block' in request.endpoint %}active{% endif %}"
+               href="{{ url_for('admin.view_blocks') }}">
+               Blocks
+            </a>
+
+            <!-- Classrooms -->
+            <a class="nav-link {% if 'classroom' in request.endpoint %}active{% endif %}"
+               href="{{ url_for('admin.view_classrooms') }}">
+               Classrooms
+            </a>
+
+            <!-- Courses -->
+            <a class="nav-link {% if 'course' in request.endpoint %}active{% endif %}"
+               href="{{ url_for('admin.view_courses') }}">
+               Courses
+            </a>
+
+            <!-- Faculty -->
+            <a class="nav-link {% if 'faculty' in request.endpoint %}active{% endif %}"
+               href="{{ url_for('faculty.faculty_dashboard') }}">
+               Faculty
+            </a>
+
+            <!-- 🔥 Analytics (ADMIN ONLY) -->
+            {% if current_user.__class__.__name__ == 'Admin' %}
+            <a class="nav-link {% if request.endpoint == 'admin.analytics_dashboard' %}active{% endif %}"
+               href="{{ url_for('admin.analytics_dashboard') }}">
+               📊 Analytics
+            </a>
+            {% endif %}
+
+            <!-- Logout -->
+            <a class="nav-link text-danger"
+               href="{{ url_for('auth.logout') }}">
+               Logout
+            </a>
+
+        </div>
+    </div>
+</nav>
+{% endif %}
+
+<div class="content-container">
+    {% block content %}{% endblock %}
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

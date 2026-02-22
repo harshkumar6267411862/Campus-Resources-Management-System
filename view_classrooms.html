@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>All Classrooms</h2>
+
+<table class="table table-striped mt-3">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Room</th>
+            <th>Capacity</th>
+            <th>Block</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for classroom in classrooms %}
+        <tr>
+            <td>{{ classroom.id }}</td>
+            <td>{{ classroom.room_number }}</td>
+            <td>{{ classroom.capacity }}</td>
+            <td>{{ classroom.block.name }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

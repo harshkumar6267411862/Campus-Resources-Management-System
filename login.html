@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1 class="fw-bold">UMS Admin</h1>
+    <p class="text-muted">University Management System</p>
+</div>
+
+<div class="card p-4 shadow-sm mx-auto" style="max-width: 400px;">
+
+    <h4 class="mb-3 text-center">Admin Login</h4>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Admin ID</label>
+            <input type="text" name="admin_id" class="form-control"
+                   placeholder="ADMIN001" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password"
+                   class="form-control" required>
+        </div>
+
+        <button class="btn btn-primary w-100">Login</button>
+
+    </form>
+
+    <div class="text-center mt-3">
+        <small>
+            New Admin?
+            <a href="{{ url_for('auth.register') }}">Register Here</a>
+        </small>
+    </div>
+
+</div>
+
+{% endblock %}

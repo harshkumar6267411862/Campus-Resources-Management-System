@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2>Add Program</h2>
+
+<a href="{{ url_for('admin.admin_dashboard') }}"
+   class="btn btn-secondary mb-3">
+   ← Back
+</a>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Program Code</label>
+        <input type="text"
+               name="program_code"
+               class="form-control"
+               placeholder="BTECH-CSE"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <label>Program Name</label>
+        <input type="text"
+               name="program_name"
+               class="form-control"
+               placeholder="Bachelor of Technology - CSE"
+               required>
+    </div>
+
+    <button class="btn btn-success">
+        Add Program
+    </button>
+
+</form>
+
+{% endblock %}

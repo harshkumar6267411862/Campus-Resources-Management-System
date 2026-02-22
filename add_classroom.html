@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2>Add Classroom</h2>
+
+<form method="POST" class="mt-3">
+
+    <div class="mb-3">
+        <label>Room Number</label>
+        <input type="text" name="room_number" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Capacity</label>
+        <input type="number" name="capacity" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Block</label>
+        <select name="block_id" class="form-select">
+            {% for block in blocks %}
+            <option value="{{ block.id }}">{{ block.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button class="btn btn-success">Add Classroom</button>
+</form>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-white">UMS Admin Dashboard</h1>
+    <p class="text-light">University Management System Control Panel</p>
+</div>
+
+<div class="row g-4">
+
+    <!-- Add Block -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('admin.add_block') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">🏢</div>
+                <div class="dashboard-title">Add Block</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- View Blocks -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('admin.view_blocks') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">📋</div>
+                <div class="dashboard-title">View Blocks</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Add Classroom -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('admin.add_classroom') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">🏫</div>
+                <div class="dashboard-title">Add Classroom</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- View Classrooms -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('admin.view_classrooms') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">📊</div>
+                <div class="dashboard-title">View Classrooms</div>
+            </div>
+        </a>
+    </div>
+    <!-- Add Program -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('program.add_program') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">🏛️</div>
+                <div class="dashboard-title">Add Program</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- View Programs -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('program.view_programs') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">📂</div>
+                <div class="dashboard-title">View Programs</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Add Course -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('admin.add_course') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">📘</div>
+                <div class="dashboard-title">Add Course</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- View Courses -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('admin.view_courses') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">📚</div>
+                <div class="dashboard-title">View Courses</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Faculty -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('faculty.faculty_dashboard') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">👨‍🏫</div>
+                <div class="dashboard-title">Faculty</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Add Student -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('student.add_student') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">🎓</div>
+                <div class="dashboard-title">Add Student</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- View Students -->
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3 d-flex">
+        <a href="{{ url_for('student.student_dashboard') }}"
+           class="text-decoration-none text-dark w-100">
+            <div class="card text-center dashboard-card w-100">
+                <div class="dashboard-icon">📜</div>
+                <div class="dashboard-title">View Students</div>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

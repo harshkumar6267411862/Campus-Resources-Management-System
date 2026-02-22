@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<h2 class="mb-4">📊 Campus Analytics Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card shadow p-3 mb-4 text-center">
+            <h5>Total Programs</h5>
+            <h2>{{ total_programs }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow p-3 mb-4 text-center">
+            <h5>Total Faculty</h5>
+            <h2>{{ total_faculty }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow p-3 mb-4 text-center">
+            <h5>Total Students</h5>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow p-3 mb-4 text-center">
+            <h5>Total Courses</h5>
+            <h2>{{ total_courses }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<h4>Students Per Program</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Program</th>
+            <th>Total Students</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for program, count in students_per_program %}
+        <tr>
+            <td>{{ program }}</td>
+            <td>{{ count }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h4>Courses Per Program</h4>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Program</th>
+            <th>Total Courses</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for program, count in courses_per_program %}
+        <tr>
+            <td>{{ program }}</td>
+            <td>{{ count }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}
